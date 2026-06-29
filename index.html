@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Trading Station</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-bar">
+        <span class="logo">CryptoTerminal</span>
+        <div class="top-stats">
+            <div class="stat">
+                <span class="stat-label">Баланс</span>
+                <span class="stat-value green" id="user-balance">10 000.00</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Плавающий PnL</span>
+                <span class="stat-value" id="total-pnl">0.00</span>
+            </div>
+        </div>
+    </header>
+    <main class="layout">
+        <aside class="side-panel">
+            <div class="prices-panel">
+                <h3>Live Цены</h3>
+                <div class="price-row">
+                    <span>BTC</span>
+                    <span id="price-btc">—</span>
+                </div>
+                <div class="price-row">
+                    <span>ETH</span>
+                    <span id="price-eth">—</span>
+                </div>
+                <div class="price-row">
+                    <span>LTC</span>
+                    <span id="price-ltc">—</span>
+                </div>
+                <p id="price-updated"></p>
+            </div>
+            <div class="form-panel">
+                <h3>Открыть сделку</h3>
+                <div id="error-bar" class="hidden"></div>
+                <form id="trade-form">
+                    <label>Монета
+                        <select id="select-coin">
+                            <option value="btc">Bitcoin (BTC)</option>
+                            <option value="eth">Ethereum (ETH)</option>
+                            <option value="ltc">Litecoin (LTC)</option>
+                        </select>
+                    </label>
+                    <label>Тип сделки
+                        <select id="select-type">
+                            <option value="BUY">BUY — Лонг ↑</option>
+                            <option value="SELL">SELL — Шорт ↓</option>
+                        </select>
+                    </label>
+                    <label>Объём ($)
+                        <input type="number" id="input-volume" placeholder="100" min="1" step="1">
+                    </label>
+                    <button type="submit" id="trade-btn">ОТКРЫТЬ СДЕЛКУ</button>
+                </form>
+            </div>
+        </aside>
+        <section class="table-panel">
+            <h3>Открытые позиции</h3>
+            <div class="table-wrap">
+                <table id="positions-table">
+                    <thead>
+                        <tr>
+                            <th>Монета</th>
+                            <th>Тип</th>
+                            <th>Цена входа</th>
+                            <th>Текущая цена</th>
+                            <th>Объём</th>
+                            <th>PnL</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="positions-body"></tbody>
+                </table>
+                <div id="empty-state">Нет открытых позиций</div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
